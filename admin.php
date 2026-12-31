@@ -19,6 +19,7 @@ require 'includes/header.php';
 <h1>Bookings</h1>
 
 <a class="btn btn-success mb-3" href="booking_edit.php">Add booking</a>
+<a class="btn btn-outline-success mb-3" href="court_admin.php">Manage courts</a>
 
 <form method="get" class="d-flex gap-2 mb-3">
     <input class="form-control" name="search" placeholder="Search by customer name" value="<?= htmlspecialchars($search) ?>">

@@ -1,6 +1,6 @@
 # Futsal Court Booking
 
-A PHP and MySQL website where visitors book a futsal court and an admin manages the bookings.
+A PHP and MySQL website where visitors book a futsal court and an admin manages the courts and bookings.
 
 ## Run it on XAMPP
 
