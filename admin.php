@@ -5,9 +5,11 @@ require 'includes/db.php';
 $search = trim((string) filter_input(INPUT_GET, 'search'));
 
 // JOIN gets the court name from the courts table. An empty search matches everyone.
-$stmt = $pdo->prepare('SELECT bookings.*, courts.name AS court_name
+// LEFT JOIN keeps bookings made by visitors, which have no admin.
+$stmt = $pdo->prepare('SELECT bookings.*, courts.name AS court_name, admins.username AS admin_name
     FROM bookings
     JOIN courts ON bookings.court_id = courts.id
+    LEFT JOIN admins ON bookings.admin_id = admins.id
     WHERE bookings.customer_name LIKE ?
     ORDER BY booking_date, start_time');
 $stmt->execute(["%$search%"]);
@@ -33,7 +35,7 @@ require 'includes/header.php';
     <div class="table-responsive">
         <table class="table table-striped align-middle">
             <thead>
-                <tr><th>Name</th><th>Phone</th><th>Court</th><th>Date</th><th>Time</th><th>Actions</th></tr>
+                <tr><th>Name</th><th>Phone</th><th>Court</th><th>Date</th><th>Time</th><th>Added by</th><th>Actions</th></tr>
             </thead>
             <tbody>
                 <?php foreach ($bookings as $row): ?>
@@ -43,6 +45,7 @@ require 'includes/header.php';
                         <td><?= htmlspecialchars($row['court_name']) ?></td>
                         <td><?= htmlspecialchars($row['booking_date']) ?></td>
                         <td><?= htmlspecialchars(substr($row['start_time'], 0, 5)) ?></td>
+                        <td><?= htmlspecialchars($row['admin_name'] ?? 'Visitor') ?></td>
                         <td class="text-nowrap">
                             <a class="btn btn-sm btn-primary" href="booking_edit.php?id=<?= (int) $row['id'] ?>">Edit</a>
                             <form method="post" action="booking_delete.php" class="d-inline" onsubmit="return confirm('Delete this booking?')">

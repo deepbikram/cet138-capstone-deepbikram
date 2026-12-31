@@ -29,8 +29,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt = $pdo->prepare('UPDATE bookings SET court_id = :court_id, customer_name = :customer_name, phone = :phone, booking_date = :booking_date, start_time = :start_time WHERE id = :id');
                 $stmt->execute($booking + ['id' => $id]);
             } else {
-                $stmt = $pdo->prepare('INSERT INTO bookings (court_id, customer_name, phone, booking_date, start_time) VALUES (:court_id, :customer_name, :phone, :booking_date, :start_time)');
-                $stmt->execute($booking);
+                $stmt = $pdo->prepare('INSERT INTO bookings (court_id, customer_name, phone, booking_date, start_time, admin_id) VALUES (:court_id, :customer_name, :phone, :booking_date, :start_time, :admin_id)');
+                // Also record which admin added the booking
+                $stmt->execute($booking + ['admin_id' => $_SESSION['admin_id']]);
             }
             header('Location: admin.php');
             exit;

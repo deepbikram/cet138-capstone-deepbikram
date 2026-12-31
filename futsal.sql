@@ -20,7 +20,9 @@ CREATE TABLE bookings (
     phone VARCHAR(15) NOT NULL,
     booking_date DATE NOT NULL,
     start_time TIME NOT NULL,
+    admin_id INT NULL, -- The admin who added it, or NULL if a visitor booked online
     FOREIGN KEY (court_id) REFERENCES courts(id),
+    FOREIGN KEY (admin_id) REFERENCES admins(id),
     UNIQUE (court_id, booking_date, start_time)
 );
 
