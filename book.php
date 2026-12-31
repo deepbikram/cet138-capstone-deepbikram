@@ -5,6 +5,9 @@ require 'includes/booking.php';
 $errors = [];
 $min_date = date("Y-m-d"); // The date picker will not offer past days
 
+// Coming from the courts page: pre-select the court in the dropdown
+$booking['court_id'] = (string) filter_input(INPUT_GET, 'court_id', FILTER_VALIDATE_INT);
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $booking = read_booking();
     $errors = check_booking($booking, $courts, $slots);
